@@ -282,10 +282,10 @@
     .workspace {
       max-width: 1520px;
       margin: 0 auto;
-      padding: 18px 24px 28px;
+      padding: 14px 20px 18px;
       display: grid;
       grid-template-columns: 280px minmax(0, 1fr) 340px;
-      gap: 18px;
+      gap: 16px;
       align-items: start;
     }
 
@@ -314,13 +314,13 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-sm);
-      padding: 16px;
+      padding: 14px;
     }
 
     .panel-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
     }
 
     .card-header {
@@ -328,12 +328,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .card-title {
       margin: 0;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -343,9 +343,9 @@
     .field {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
+      gap: 5px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -363,15 +363,15 @@
     }
 
     .field-label {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--text-primary);
     }
 
     .field-note {
       margin: 0;
-      font-size: 12px;
-      line-height: 1.4;
+      font-size: 11.5px;
+      line-height: 1.35;
       color: var(--text-secondary);
     }
 
@@ -383,16 +383,45 @@
     .text-input,
     .number-input {
       width: 100%;
-      height: 36px;
-      padding: 0 11px;
+      height: 34px;
+      padding: 0 10px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: #FCFBF8;
       color: var(--text-primary);
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 12px;
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .key-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .key-input-wrap .text-input {
+      padding-right: 54px;
+    }
+
+    .key-toggle-btn {
+      position: absolute;
+      right: 5px;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .key-toggle-btn:hover {
+      background: var(--bg-subtle);
     }
 
     .text-input:focus,
@@ -403,8 +432,8 @@
     }
 
     .number-input {
-      width: 68px;
-      height: 30px;
+      width: 66px;
+      height: 28px;
       text-align: right;
       padding: 0 8px;
       font-variant-numeric: tabular-nums;
@@ -413,26 +442,34 @@
     .checkbox-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
+      gap: 6px;
+      font-size: 11.5px;
       color: var(--text-secondary);
       cursor: pointer;
       user-select: none;
+      white-space: nowrap;
     }
 
     .checkbox-row input[type="checkbox"] {
       accent-color: var(--accent);
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       cursor: pointer;
+      margin: 0;
     }
 
     .key-actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       margin-top: 2px;
+    }
+
+    .key-actions .btn-ghost {
+      height: 26px;
+      padding: 0 9px;
+      font-size: 11.5px;
     }
 
     .range-slider {
@@ -522,14 +559,16 @@
     .chat-card {
       display: flex;
       flex-direction: column;
-      min-height: calc(100vh - 108px);
+      height: calc(100vh - 94px);
+      min-height: 500px;
       padding: 0;
       overflow: hidden;
     }
 
     @media (max-width: 1100px) {
       .chat-card {
-        min-height: 520px;
+        height: auto;
+        min-height: 480px;
       }
     }
 
@@ -538,18 +577,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 18px;
+      padding: 11px 16px;
       border-bottom: 1px solid var(--border);
       background: #FCFBF8;
     }
 
     .chat-messages {
       flex: 1;
-      padding: 20px 18px;
+      padding: 16px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .empty-state {
@@ -932,25 +971,25 @@
     .composer {
       border-top: 1px solid var(--border);
       background: #FCFBF8;
-      padding: 14px 18px 16px;
+      padding: 12px 16px 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .prompt-textarea {
       width: 100%;
-      min-height: 150px;
-      max-height: 340px;
+      min-height: 124px;
+      max-height: 280px;
       resize: vertical;
-      padding: 12px 14px;
+      padding: 10px 12px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-strong);
       background: var(--bg-surface);
       color: var(--text-primary);
       font-family: var(--font-mono);
       font-size: 12.5px;
-      line-height: 1.55;
+      line-height: 1.5;
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
@@ -991,17 +1030,17 @@
     .chips-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
+      gap: 5px;
+      margin-bottom: 8px;
     }
 
     .tech-chip {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 9px;
+      gap: 4px;
+      padding: 3px 8px;
       border-radius: var(--radius-pill);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       border: 1px solid var(--border);
       background: var(--bg-inset);
@@ -1018,27 +1057,28 @@
       list-style: none;
       margin: 0;
       padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
     }
 
     .why-item {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
-      padding: 6px 8px;
-      border-radius: var(--radius-sm);
+      gap: 5px;
+      padding: 5px 7px;
+      border-radius: 8px;
       background: var(--bg-inset);
       border: 1px solid var(--border);
-      font-size: 12px;
-      line-height: 1.35;
+      font-size: 11px;
+      line-height: 1.3;
+      min-width: 0;
     }
 
     .why-mark {
       font-weight: 700;
       flex-shrink: 0;
-      width: 14px;
+      width: 12px;
       text-align: center;
     }
 
@@ -1058,6 +1098,10 @@
     .why-rule-name {
       font-weight: 600;
       color: var(--text-primary);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .why-item.is-miss .why-rule-name {
@@ -1069,7 +1113,7 @@
       display: block;
       margin-top: 2px;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-secondary);
       white-space: nowrap;
       overflow: hidden;
@@ -1079,7 +1123,7 @@
     .metric-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 5px;
     }
 
     .metric-row {
@@ -1087,11 +1131,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
+      padding: 6px 9px;
+      border-radius: 8px;
       background: var(--bg-inset);
       border: 1px solid var(--border);
-      font-size: 13px;
+      font-size: 12.5px;
     }
 
     .metric-row.amber-alert {
@@ -1225,14 +1269,22 @@
       <!-- API Key Section -->
       <div class="field">
         <label class="field-label" for="apiKeyInput">Groq API key</label>
-        <input
-          id="apiKeyInput"
-          class="text-input"
-          type="password"
-          placeholder="gsk_..."
-          autocomplete="off"
-          spellcheck="false"
-        />
+        <div class="key-input-wrap">
+          <input
+            id="apiKeyInput"
+            name="groq_api_key_token"
+            class="text-input"
+            type="password"
+            placeholder="gsk_..."
+            autocomplete="new-password"
+            data-1p-ignore="true"
+            data-lpignore="true"
+            spellcheck="false"
+          />
+          <button id="toggleKeyVisibilityBtn" class="key-toggle-btn" type="button" aria-label="Show or hide API key">
+            Show
+          </button>
+        </div>
         <div class="key-actions">
           <label class="checkbox-row">
             <input id="rememberKeyCheckbox" type="checkbox" />
@@ -1535,6 +1587,7 @@ Sentiment:</textarea>
 
     const el = {
       apiKeyInput: document.getElementById("apiKeyInput"),
+      toggleKeyVisibilityBtn: document.getElementById("toggleKeyVisibilityBtn"),
       rememberKeyCheckbox: document.getElementById("rememberKeyCheckbox"),
       clearKeyBtn: document.getElementById("clearKeyBtn"),
       modelStatusNote: document.getElementById("modelStatusNote"),
@@ -1684,10 +1737,19 @@ Sentiment:</textarea>
     async function loadModelsFromApi(apiKey) {
       if (!apiKey || apiKey.length < 10) {
         renderModelOptions(FALLBACK_MODELS, false);
+        el.modelStatusNote.classList.remove("gated");
         el.modelStatusNote.textContent = "Paste a key to load live models. Using labelled fallback list.";
         return;
       }
 
+      if (!apiKey.startsWith("gsk_")) {
+        renderModelOptions(FALLBACK_MODELS, false);
+        el.modelStatusNote.classList.add("gated");
+        el.modelStatusNote.textContent = "Groq keys start with gsk_. Click Show to check for browser password autofill.";
+        return;
+      }
+
+      el.modelStatusNote.classList.remove("gated");
       el.modelCountTag.textContent = "loading...";
       try {
         const res = await fetch(GROQ_MODELS_URL, {
@@ -1707,6 +1769,7 @@ Sentiment:</textarea>
         renderModelOptions(ids, true);
       } catch (err) {
         renderModelOptions(FALLBACK_MODELS, false);
+        el.modelStatusNote.classList.add("gated");
         el.modelStatusNote.textContent = `Using fallback list (couldn't load live models: ${err.message}).`;
       }
     }
@@ -2337,6 +2400,7 @@ Sentiment:</textarea>
       row.appendChild(bubble);
       el.chatMessages.appendChild(row);
       el.chatMessages.scrollTop = el.chatMessages.scrollHeight;
+      return row;
     }
 
     function createAssistantCard(requestBody) {
@@ -2552,7 +2616,7 @@ Sentiment:</textarea>
       }
 
       // Append user message to UI and conversation history
-      appendUserMessage(userPrompt);
+      const userRow = appendUserMessage(userPrompt);
       state.messages.push({ role: "user", content: userPrompt });
       el.promptInput.value = "";
       analyzePrompt("");
@@ -2581,6 +2645,7 @@ Sentiment:</textarea>
       let sources = [];
       let ttftMs = null;
       let wasAborted = false;
+      let requestSucceeded = false;
 
       const startTime = performance.now();
 
@@ -2599,10 +2664,6 @@ Sentiment:</textarea>
           signal: controller.signal
         });
 
-        // Read rate-limit header (note: browser CORS may hide unless exposed by server)
-        const remainingTokensHeader = response.headers.get("x-ratelimit-remaining-tokens");
-        updateMetricsPanels({ remainingTokensHeader });
-
         if (!response.ok) {
           let rawErrorMsg = `HTTP ${response.status}`;
           try {
@@ -2611,6 +2672,7 @@ Sentiment:</textarea>
           } catch {
             // Keep HTTP status fallback
           }
+          userRow.remove();
           card.row.remove();
           state.messages.pop(); // remove unsent user turn on failure so retry is clean
           el.promptInput.value = userPrompt;
@@ -2618,6 +2680,11 @@ Sentiment:</textarea>
           appendErrorCard(classifyApiError(response.status, rawErrorMsg, false));
           return;
         }
+
+        requestSucceeded = true;
+        // Read rate-limit header (note: browser CORS may hide unless exposed by server)
+        const remainingTokensHeader = response.headers.get("x-ratelimit-remaining-tokens");
+        updateMetricsPanels({ remainingTokensHeader });
 
         const reader = response.body.getReader();
         const decoder = new TextDecoder("utf-8");
@@ -2756,6 +2823,7 @@ Sentiment:</textarea>
         if (err.name === "AbortError") {
           wasAborted = true;
         } else {
+          userRow.remove();
           card.row.remove();
           state.messages.pop();
           el.promptInput.value = userPrompt;
@@ -2764,9 +2832,14 @@ Sentiment:</textarea>
           return;
         }
       } finally {
-        const totalMs = performance.now() - startTime;
         setStreamingUi(false);
         state.abortController = null;
+
+        if (!requestSucceeded && !wasAborted) {
+          return;
+        }
+
+        const totalMs = performance.now() - startTime;
 
         if (thinkingText && !answerText.trim()) {
           card.thinkingSummary.textContent = "Thinking (entire response)";
@@ -2938,7 +3011,14 @@ Sentiment:</textarea>
         el.rememberKeyCheckbox.checked = false;
         sessionStorage.removeItem(SESSION_KEY_STORAGE);
         renderModelOptions(FALLBACK_MODELS, false);
+        el.modelStatusNote.classList.remove("gated");
         el.modelStatusNote.textContent = "Key cleared. Using labelled fallback list.";
+      });
+
+      el.toggleKeyVisibilityBtn.addEventListener("click", () => {
+        const isHidden = el.apiKeyInput.type === "password";
+        el.apiKeyInput.type = isHidden ? "text" : "password";
+        el.toggleKeyVisibilityBtn.textContent = isHidden ? "Hide" : "Show";
       });
 
       // Temperature two-way sync
